@@ -163,16 +163,24 @@
         osc.stop(audioCtx.currentTime + duration);
     }
 
-    const sounds = {
-        move: () => playSound(150, 'square', 0.05),
-        rotate: () => playSound(300, 'triangle', 0.1),
-        drop: () => playSound(100, 'sine', 0.1),
+        const sounds = {
+        // Suara geser kiri/kanan (Sedang)
+        move: () => playSound(220, 'square', 0.05), 
+        
+        // Suara Putar (Ditinggikan frekuensinya agar lebih nyaring)
+        rotate: () => playSound(440, 'triangle', 0.15), 
+        
+        // Suara Bawah/Drop (Dibuat lebih rendah tapi durasi ditambah agar terdengar)
+        drop: () => playSound(150, 'sine', 0.2), 
+        
+        // Suara Baris Hancur (Mantap)
         clear: () => {
-            playSound(400, 'square', 0.2);
-            setTimeout(() => playSound(600, 'square', 0.2), 100);
+            playSound(523, 'square', 0.2);
+            setTimeout(() => playSound(659, 'square', 0.2), 100);
             if (navigator.vibrate) navigator.vibrate(50);
         }
     };
+
 
     // --- LOGIKA GAME ---
     function createPiece(type) {
