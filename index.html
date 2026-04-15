@@ -163,23 +163,25 @@
         osc.stop(audioCtx.currentTime + duration);
     }
 
-        const sounds = {
-        // Suara geser kiri/kanan (Sedang)
+            const sounds = {
+        // Suara geser: Pendek dan bersih
         move: () => playSound(220, 'square', 0.05), 
         
-        // Suara Putar (Ditinggikan frekuensinya agar lebih nyaring)
+        // Suara Putar: Lebih nyaring
         rotate: () => playSound(440, 'triangle', 0.15), 
         
-        // Suara Bawah/Drop (Dibuat lebih rendah tapi durasi ditambah agar terdengar)
-        drop: () => playSound(150, 'sine', 0.2), 
+        // Suara Bawah: Kita ubah ke 'sawtooth' agar lebih kasar dan terdengar
+        // Frekuensi dinaikkan ke 200 agar tidak terlalu ngebass
+        drop: () => playSound(200, 'sawtooth', 0.1), 
         
-        // Suara Baris Hancur (Mantap)
+        // Suara Baris Hancur: Dua nada berurutan
         clear: () => {
-            playSound(523, 'square', 0.2);
-            setTimeout(() => playSound(659, 'square', 0.2), 100);
+            playSound(523, 'square', 0.15);
+            setTimeout(() => playSound(659, 'square', 0.15), 80);
             if (navigator.vibrate) navigator.vibrate(50);
         }
     };
+
 
 
     // --- LOGIKA GAME ---
